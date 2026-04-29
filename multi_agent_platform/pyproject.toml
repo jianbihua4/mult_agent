@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-orchestration"
+version = "1.0.0"
+description = "多智能体任务编排平台 — Multi-Agent Task Orchestration Platform"
+requires-python = ">=3.10"
+authors = [{ name = "Orchestration Team" }]
+readme = "README.md"
+license = { text = "MIT" }
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "networkx>=3.0",
+    "pydantic>=2.0",
+    "aiohttp>=3.9",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+]
+
+[project.scripts]
+agent-orch = "agent_orchestration.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
